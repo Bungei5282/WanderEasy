@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "name": "Beaded Necklace",
+    "image": "https://i.pinimg.com/736x/0b/80/68/0b8068373d6ff986ced043f5c7fa1364.jpg",
+    "description": "Handmade colorful beads from local artisans.",
+    "price": 1200,
+    "link": "#"
+  },
+  {
+    "id": 2,
+    "name": "Wooden Carving",
+    "image": "https://m.media-amazon.com/images/I/61hGeLnzDHL._AC_UF350,350_QL80_.jpg",
+    "description": "Intricate carvings representing traditional stories.",
+    "price": 2500,
+    "link": "#"
+  },
+  {
+    "id": 3,
+    "name": "Woven Basket",
+    "image": "https://m.media-amazon.com/images/I/819LdZYV3HL.jpg",
+    "description": "Handwoven baskets using natural materials.",
+    "price": 1800,
+    "link": "#"
+  },
+  {
+    "id": 4,
+    "name": "Clay Pot",
+    "image": "https://thefarm.co.ke/wp-content/uploads/2025/01/304.jpg",
+    "description": "Traditional pottery for decoration or functional use.",
+    "price": 900,
+    "link": "#"
+  },
+  {
+    "id": 5,
+    "name": "Leather Bag",
+    "image": "https://images.unsplash.com/photo-1473188588951-666fce8e7c68?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGVhdGhlciUyMGJhZ3xlbnwwfHwwfHx8MA%3D%3D&fm=jpg&q=60&w=3000",
+    "description": "Handcrafted leather bags from local tanneries.",
+    "price": 3200,
+    "link": "#"
+  },
+  {
+    "id": 6,
+    "name": "Maasai Bracelet",
+    "image": "https://www.themaasaishop.com/cdn/shop/files/il_1140xN.4641724253_bnd0_1.jpg?v=1734789522",
+    "description": "Colorful Maasai bracelets with traditional design.",
+    "price": 800,
+    "link": "#"
+  },
+  {
+    "id": 7,
+    "name": "Handmade Scarf",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXPDHaT6ndg2LoJyZIar14-CK78iiPy7ieOg&s",
+    "description": "Soft scarves with unique local patterns.",
+    "price": 700,
+    "link": "#"
+  },
+  {
+    "id": 8,
+    "name": "Wooden Mask",
+    "image": "https://i.etsystatic.com/10838882/r/il/34f880/6418033741/il_fullxfull.6418033741_bqe0.jpg",
+    "description": "Cultural masks carved by local artisans.",
+    "price": 1500,
+    "link": "#"
+  },
+  {
+    "id": 9,
+    "name": "Beaded Earrings",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3c0Y_m4IsuO4ob7jEhw95ndqQnP4L7on5Cw&s",
+    "description": "Beautiful earrings made with vibrant beads.",
+    "price": 600,
+    "link": "#"
+  },
+  {
+    "id": 10,
+    "name": "Decorative Bowl",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkxIb02IrNsYFPF3BegWei1fDFivJ7wSwxQA&s",
+    "description": "Handcrafted bowls for home decoration.",
+    "price": 1100,
+    "link": "#"
+  },
+  {
+    "id": 11,
+    "name": "Ceramic Figurine",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCg_1XhsMnYsZ4xE7BVUr2tGcUWzCVd-YZdg&s",
+    "description": "Clay figurines depicting local culture.",
+    "price": 1300,
+    "link": "#"
+  },
+  {
+    "id": 12,
+    "name": "Woven Mat",
+    "image": "https://mawuafrica.com/cdn/shop/files/38_d039530a-ec25-482b-a000-e3082df17bfe.png?v=1747750560&width=1946",
+    "description": "Durable mats made from natural fibers.",
+    "price": 900,
+    "link": "#"
+  },
+  {
+    "id": 13,
+    "name": "Handmade Journal",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ--DRIfAHmg0xsJEmqGyW-XDtR-6ShppVEng&s",
+    "description": "Artisan journals with decorative covers.",
+    "price": 1200,
+    "link": "#"
+  },
+  {
+    "id": 14,
+    "name": "Leather Wallet",
+    "image": "https://media.istockphoto.com/id/180756294/photo/wallet.jpg?s=612x612&w=0&k=20&c=sc6I6KsEbiv9Y4BtKji8w5rBYono2X63-ipfhYk6Ytg=",
+    "description": "Handmade wallets using quality leather.",
+    "price": 2000,
+    "link": "#"
+  },
+  {
+    "id": 15,
+    "name": "Beaded Belt",
+    "image": "https://i.shgcdn.com/623b9e49-1dd6-4ecf-819d-0a0e206001b8/-/format/auto/-/preview/3000x3000/-/quality/lighter/",
+    "description": "Traditional belts with colorful beads.",
+    "price": 950,
+    "link": "#"
+  },
+  {
+    "id": 16,
+    "name": "Wooden Spoon Set",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/A1bufA3rOeL._UL500_.jpg",
+    "description": "Carved wooden utensils for kitchen use.",
+    "price": 700,
+    "link": "#"
+  },
+  {
+    "id": 17,
+    "name": "Handwoven Hat",
+    "image": "https://img.freepik.com/free-photo/high-angle-hat-hanging-doorknob_23-2149456960.jpg?semt=ais_hybrid&w=740&q=80",
+    "description": "Cultural hats woven by local artisans.",
+    "price": 850,
+    "link": "#"
+  },
+  {
+    "id": 18,
+    "name": "Bracelet Set",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcZff5fn7eArBgLIeDb1354dJsVdFDPsg9wg&s",
+    "description": "Set of handcrafted bracelets with beads.",
+    "price": 1200,
+    "link": "#"
+  },
+  {
+    "id": 19,
+    "name": "Decorative Plate",
+    "image": "https://di2ponv0v5otw.cloudfront.net/posts/2024/08/02/66ad04212d829a74a47212e0/m_66ad04406af575b539d1c73a.jpg",
+    "description": "Hand-painted plates with cultural motifs.",
+    "price": 1400,
+    "link": "#"
+  },
+  {
+    "id": 20,
+    "name": "Traditional Doll",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0dDNnjAJf6XJYbW0VZCbedserO2GPqvSF_A&s",
+    "description": "Locally made dolls showcasing traditional attire.",
+    "price": 1600,
+    "link": "#"
+  }
+]

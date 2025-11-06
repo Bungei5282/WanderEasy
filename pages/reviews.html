@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traveler Reviews</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Back button -->
+  <button class="back-btn" id="backBtn"><i class="fas fa-home"></i></button>
+
+  <!-- Header -->
+  <header class="reviews-header">
+    <h1>Traveler Reviews</h1>
+    <p>See what our visitors had to say about their unforgettable experiences.</p>
+  </header>
+
+  <!-- Reviews Section -->
+  <section class="reviews-section">
+    <div class="reviews-grid" id="reviewsGrid">
+
+      <div class="review-card">
+        <img src="/assets/hq720.jpg" alt="Tyla Perry">
+        <h3>Tyla Perry</h3>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="far fa-star"></i>
+        </div>
+        <p>"Absolutely loved visiting this place! The people were so kind and welcoming."</p>
+      </div>
+
+      <div class="review-card">
+        <img src="/assets/MI0004224402-MN0002709646.jpg" alt="Kendrick Lamar">
+        <h3>Kendrick Lamar</h3>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+        </div>
+        <p>"A breathtaking experience — I’d visit again any day. The scenery was perfect!"</p>
+      </div>
+
+      <div class="review-card">
+        <img src="/assets/fd7f2c70-e217-11ef-a319-fb4e7360c4ec.jpg" alt="Tems baby">
+        <h3>Tems baby</h3>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="far fa-star"></i><i class="far fa-star"></i>
+        </div>
+        <p>"It felt like home away from home. The food, culture, and views were amazing."</p>
+      </div>
+
+    </div>
+
+    <!-- Add Review Form -->
+    <div class="add-review">
+      <h2>Leave Your Review</h2>
+      <form id="reviewForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="text" id="destination" placeholder="Destination or Site" required>
+        <select id="rating" required>
+          <option value="">Rate your experience</option>
+          <option value="5">★★★★★ (Excellent)</option>
+          <option value="4">★★★★☆ (Good)</option>
+          <option value="3">★★★☆☆ (Average)</option>
+          <option value="2">★★☆☆☆ (Poor)</option>
+          <option value="1">★☆☆☆☆ (Bad)</option>
+        </select>
+        <textarea id="comment" placeholder="Write your review..." required></textarea>
+        <button type="submit">Submit Review</button>
+      </form>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="reviews-footer">
+    <p>&copy; 2025 Explore Kenya | All Rights Reserved</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      // Back to Dashboard
+      const backBtn = document.getElementById("backBtn");
+      backBtn.addEventListener("click", () => {
+        window.location.href = "../dashboard.html"; 
+      });
+
+      // Submit review
+      const reviewForm = document.getElementById("reviewForm");
+      const reviewsGrid = document.getElementById("reviewsGrid");
+
+      reviewForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const destination = document.getElementById("destination").value.trim();
+        const rating = parseInt(document.getElementById("rating").value);
+        const comment = document.getElementById("comment").value.trim();
+
+        if (!name || !destination || !rating || !comment) return;
+
+        // Build stars
+        let starsHTML = "";
+        for (let i = 0; i < 5; i++) {
+          starsHTML += i < rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+        }
+
+        // Create new review card
+        const newCard = document.createElement("div");
+        newCard.classList.add("review-card");
+        newCard.innerHTML = `
+          <img src="https://via.placeholder.com/80" alt="${name}">
+          <h3>${name}</h3>
+          <div class="stars">${starsHTML}</div>
+          <p>"${comment}"</p>
+        `;
+
+        reviewsGrid.appendChild(newCard);
+        reviewForm.reset();
+      });
+
+    });
+  </script>
+</body>
+</html>

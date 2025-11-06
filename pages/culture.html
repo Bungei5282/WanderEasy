@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Culture</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <button class="back-btn" id="backBtn"><i class="fas fa-home"></i></button>
+
+  <header class="header">
+    <h1>Cultural Artifacts</h1>
+    <p>Explore local handmade crafts with pricing details.</p>
+  </header>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search artifacts...">
+    <button id="searchBtn"><i class="fas fa-search"></i></button>
+  </div>
+
+  <section class="grid-section" id="cultureGrid"></section>
+
+ 
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const backBtn = document.getElementById("backBtn");
+
+  backBtn.addEventListener("click", () => {
+    window.location.href = "../dashboard.html";
+  });
+
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.getElementById("cultureGrid");
+  let cultureData = [];
+
+  fetch('../culture.json')
+    .then(res => res.json())
+    .then(data => {
+      cultureData = data;
+      displayCulture(cultureData);
+    });
+
+  function displayCulture(items) {
+    grid.innerHTML = "";
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p>${item.description}</p>
+        <div class="price">KES ${item.price}</div>
+        <button class="buy-btn" data-id="${item.id}">Buy Now</button>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Add event listeners to Buy Now buttons
+    const buyButtons = document.querySelectorAll(".buy-btn");
+    buyButtons.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const id = e.target.getAttribute("data-id");
+        const product = cultureData.find(p => p.id == id);
+        alert(`You are buying: ${product.name} for KES ${product.price}`);
+        // Optionally, redirect: window.location.href = product.link;
+      });
+    });
+  }
+});
+</script>
+
+
+</body>
+</html>

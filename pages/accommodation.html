@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accommodation & Activities</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Back Button -->
+  <button id="back-btn" class="back-btn">← Back to Dashboard</button>
+
+  <header class="header">
+    <h1>Accommodation & Activities</h1>
+  </header>
+
+  <main>
+    <!-- Accommodation Section -->
+    <section>
+      <h2>Accommodation</h2>
+      <input type="text" id="search-accommodation" placeholder="Search accommodation...">
+      <div id="accommodation-cards" class="cards-container"></div>
+    </section>
+
+    <!-- Activities Section -->
+    <section>
+      <h2>Activities</h2>
+      <input type="text" id="search-activities" placeholder="Search activities...">
+      <div id="activities-cards" class="cards-container"></div>
+    </section>
+  </main>
+  <script>
+    // ===== Back Button Functionality =====
+    const backBtn = document.getElementById("back-btn");
+    backBtn.addEventListener("click", () => {
+      window.location.href = "../dashboard.html";
+    });
+
+    // ===== Placeholder Data (for testing / before API) =====
+    const accommodationData = [
+      {
+        name: "Safari Lodge",
+        description: "Luxury lodge in the wild.",
+        price: "$200/night",
+        image: "https://www.naturaltoursandsafaris.com/wp-content/uploads/2023/02/Mara-Serena-Safari-Lodge-Masai-Mara-National-Reserve-92-scaled-1-1024x749.jpg"
+      },
+      {
+        name: "Beach Resort",
+        description: "Relax by the ocean.",
+        price: "$150/night",
+        image: "https://image-tc.galaxy.tf/wijpeg-7x7vt4w4rjnabp0jtt61wa0nw/sokoni-plaza-atserena-beach.jpg?width=767"
+      },
+      {
+        name: "Mountain Cabin",
+        description: "Secluded cabin in the hills.",
+        price: "$120/night",
+        image: "https://cf.bstatic.com/xdata/images/hotel/max1024x768/615536116.jpg?k=1105a0cd9fd25cd7ebe53a200226d44a240536de1369da10089033a61471f2b9&o="
+      }
+    ];
+
+    const activitiesData = [
+      {
+        name: "Safari Tour",
+        description: "Explore wildlife.",
+        price: "$50",
+        image: "https://www.kenyasafari.com/images/safari-kenya-tortilis-camp-game-drive-elephant-810x300.jpg"
+      },
+      {
+        name: "City Walking Tour",
+        description: "Discover local culture.",
+        price: "$20",
+        image: "https://media.tacdn.com/media/attractions-splice-spp-674x446/0a/a9/c3/1c.jpg"
+      },
+      {
+        name: "Boat Ride",
+        description: "Enjoy river views.",
+        price: "$30",
+        image: "https://www.habariugandatours.com/wp-content/uploads/2022/06/boating-with-hipposD0E9CB78-6F6B-CB4E-5BF4-A463298635F6.jpg"
+      }
+    ];
+
+    // ===== Containers =====
+    const accommodationContainer = document.getElementById("accommodation-cards");
+    const activitiesContainer    = document.getElementById("activities-cards");
+
+    const searchAccommodation = document.getElementById("search-accommodation");
+    const searchActivities    = document.getElementById("search-activities");
+
+    // ===== Render Functions =====
+    function createCard(item) {
+      const card = document.createElement("div");
+      card.classList.add("card");
+
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p>${item.description}</p>
+        <p>Price: ${item.price}</p>
+        <button class="book-btn">Book Now</button>
+      `;
+
+      return card;
+    }
+
+    function renderAccommodation(data) {
+      accommodationContainer.innerHTML = "";
+      data.forEach(item => {
+        accommodationContainer.appendChild(createCard(item));
+      });
+    }
+
+    function renderActivities(data) {
+      activitiesContainer.innerHTML = "";
+      data.forEach(item => {
+        activitiesContainer.appendChild(createCard(item));
+      });
+    }
+
+    // ===== Initial Render =====
+    renderAccommodation(accommodationData);
+    renderActivities(activitiesData);
+
+    // ===== Search Functionality =====
+    searchAccommodation.addEventListener("input", () => {
+      const filtered = accommodationData.filter(item =>
+        item.name.toLowerCase().includes(searchAccommodation.value.toLowerCase())
+      );
+      renderAccommodation(filtered);
+    });
+
+    searchActivities.addEventListener("input", () => {
+      const filtered = activitiesData.filter(item =>
+        item.name.toLowerCase().includes(searchActivities.value.toLowerCase())
+      );
+      renderActivities(filtered);
+    });
+     
+
+  </script>
+</body>
+</html>

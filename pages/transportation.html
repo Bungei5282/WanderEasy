@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transportation Options</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Back Button -->
+  <button id="back-btn" class="back-btn">← Back to Dashboard</button>
+
+  <header class="header">
+    <h1>Transportation Options</h1>
+  </header>
+
+  <main>
+    <!-- Search Bar -->
+    <input type="text" id="search-transport" placeholder="Search transport options...">
+
+    <!-- Cards Container -->
+    <div id="transport-cards" class="cards-container"></div>
+  </main>
+  <script>
+    // ===== Back Button =====
+    const backBtn = document.getElementById("back-btn");
+    backBtn.addEventListener("click", () => {
+      window.location.href = "../dashboard.html";
+    });
+
+    // ===== Placeholder Data =====
+    const transportData = [
+      {
+        name: "Safari Jeep",
+        description: "Comfortable 4x4 vehicle for safaris.",
+        price: "$100 per day",
+        image: "https://olengugihsafaris.co.ke/wp-content/uploads/2025/02/THE-4X4-JEEP-1-3-1024x717.jpg"
+      },
+      {
+        name: "Boat Ride",
+        description: "Lake Naivasha boat tours.",
+        price: "$40 per trip",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTqG1C-vSvlaq_78XzveyYItmqPNtclEe6rA&s"
+      },
+      {
+        name: "Bicycle Rental",
+        description: "Explore towns and parks on two wheels.",
+        price: "$15 per day",
+        image: "https://www.shutterstock.com/image-photo/singapore-24-nov-2023-helloride-260nw-2398460973.jpg",
+        
+        
+        
+      },
+      {
+        name: "Public Bus",
+        description: "Affordable travel between cities.",
+        price: "$5 per trip",
+        image: "https://upload.wikimedia.org/wikipedia/commons/d/db/%28SGP-Singapore%29_SMRT_Buses_SBS6390K_904_2025-03-17.jpg"
+      },
+      {
+        name: "Domestic Flight",
+        description: "Quick flights between major cities.",
+        price: "$120 per flight",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTnGzMvULjlwk9TEufpe_pt_CxejGy5tM5Kg&s"
+      }
+    ];
+
+    // ===== Containers =====
+    const transportContainer = document.getElementById("transport-cards");
+    const searchTransport = document.getElementById("search-transport");
+
+    // ===== Render Functions =====
+    function createCard(item) {
+      const card = document.createElement("div");
+      card.classList.add("card");
+
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p>${item.description}</p>
+        <p>Price: ${item.price}</p>
+        <button class="book-btn">Book Now</button>
+      `;
+
+      return card;
+    }
+
+    function renderTransport(data) {
+      transportContainer.innerHTML = "";
+      data.forEach(item => {
+        transportContainer.appendChild(createCard(item));
+      });
+    }
+
+    // ===== Initial Render =====
+    renderTransport(transportData);
+
+    // ===== Search Functionality =====
+    searchTransport.addEventListener("input", () => {
+      const filtered = transportData.filter(item =>
+        item.name.toLowerCase().includes(searchTransport.value.toLowerCase())
+      );
+      renderTransport(filtered);
+    });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tourist Sites</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Back Button -->
+  <button id="back-btn" class="back-btn">← Back to Dashboard</button>
+
+  <header class="header">
+    <h1>Tourist Sites</h1>
+  </header>
+
+  <main>
+    <!-- Search Bar -->
+    <input type="text" id="search-sites" placeholder="Search tourist sites...">
+
+    <!-- Cards Container -->
+    <div id="sites-cards" class="cards-container"></div>
+  </main>
+  <script>
+    // ===== Back Button =====
+    const backBtn = document.getElementById("back-btn");
+    backBtn.addEventListener("click", () => {
+      window.location.href = "../dashboard.html";
+    });
+
+    // ===== Placeholder Data =====
+    const sitesData = [
+      {
+        name: "Maasai Mara",
+        description: "Famous wildlife reserve with safaris.",
+        price: "$80 entry",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRda25ZX5s3qI4Uv2qS7BOFiIlkWXEG7XEUYg&s"
+      },
+      {
+        name: "Mount Kenya",
+        description: "Iconic mountain with hiking trails.",
+        price: "$50 entry",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdHCG8S6-pIYmrqyIPTvkEv72-SUm_CveBNw&s"
+      },
+      {
+        name: "Lamu Old Town",
+        description: "Historic town with Swahili architecture.",
+        price: "$30 entry",
+        image: "https://ik.imgkit.net/3vlqs5axxjf/TW/ik-seo/uploadedImages/Art/Shutterstock_Art/2024/T0805LAMUKENYA_SS_HR/Stepping-back-in-time-on-Kenya%27s-Lamu-Island.jpg?n=6539&tr=w-780%2Ch-440%2Cfo-auto"
+      },
+      {
+        name: "Nairobi National Park",
+        description: "Unique wildlife park within the city.",
+        price: "$40 entry",
+        image: "https://www.campoeasafaris.com/wp-content/uploads/2021/05/nairobi-national-park-main-gate.jpeg"
+      },
+      {
+        name: "Amboseli National Park",
+        description: "Famous for elephants with Mount Kilimanjaro views.",
+        price: "$70 entry",
+        image: "https://reservations.kws.go.ke/uploads/0000/1/2021/12/25/amboseli-np-582x393-1.jpg"
+      },
+      {
+        name: "Hell's Gate National Park",
+        description: "Cliffs, gorges, and wildlife.",
+        price: "$35 entry",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDJDhmpN-Qh_lTLzRqhz5-pnVOhNTnJYXQoQ&s"
+      },
+      {
+        name: "Lake Naivasha",
+        description: "Freshwater lake with boat rides and bird watching.",
+        price: "$25 entry",
+        image: "https://imgix.brilliant-africa.com/Lake-Naivasha-Hippo.jpg?auto=format,enhance,compress&fit=crop&crop=entropy,faces,focalpoint&w=0&h=288&q=60"
+      }
+    ];
+
+    // ===== Containers =====
+    const sitesContainer = document.getElementById("sites-cards");
+    const searchSites     = document.getElementById("search-sites");
+
+    // ===== Render Functions =====
+    function createCard(item) {
+      const card = document.createElement("div");
+      card.classList.add("card");
+
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p>${item.description}</p>
+        <p>Entry Fee: ${item.price}</p>
+      `;
+
+      return card;
+    }
+
+    function renderSites(data) {
+      sitesContainer.innerHTML = "";
+      data.forEach(item => {
+        sitesContainer.appendChild(createCard(item));
+      });
+    }
+
+    // ===== Initial Render =====
+    renderSites(sitesData);
+
+    // ===== Search Functionality =====
+    searchSites.addEventListener("input", () => {
+      const filtered = sitesData.filter(item =>
+        item.name.toLowerCase().includes(searchSites.value.toLowerCase())
+      );
+      renderSites(filtered);
+    });
+
+  </script>
+</body>
+</html>
